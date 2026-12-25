@@ -21,6 +21,7 @@ namespace UltrawideMainMenuUI
         internal static ManualLogSource LogSource;
         internal static ConfigEntry<bool> Enabled;
         internal static ConfigEntry<int> EdgePadding;
+        internal static ConfigEntry<bool> HideVersionText;
         internal static ConfigEntry<bool> DumpHierarchy;
 
         public override void Load()
@@ -33,6 +34,9 @@ namespace UltrawideMainMenuUI
             EdgePadding = Config.Bind("General", "Edge Padding", 0,
                 new ConfigDescription("Distance in pixels between the bar and the screen edges.",
                     new AcceptableValueRange<int>(0, 500)));
+
+            HideVersionText = Config.Bind("General", "Hide Version Text", false,
+                "Hide the game/SPT version text in the bottom left corner of the main menu.");
 
             // IsAdvanced hides it in the BepInEx Configuration Manager unless "Show advanced settings" is ticked.
             // The manager reads this tag by field name via reflection, so the class below is enough.

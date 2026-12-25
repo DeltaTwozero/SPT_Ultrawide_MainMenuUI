@@ -24,6 +24,8 @@ namespace UltrawideMainMenuUI
         private float _nextFind;
         private RectTransform _content;
         private float _origMinX, _origMaxX, _origSizeX;
+        private Canvas _versionCanvas;
+        private bool _versionHiddenByUs;
 
         public MenuUiWatcher(IntPtr ptr) : base(ptr) { }
 
@@ -37,6 +39,16 @@ namespace UltrawideMainMenuUI
             {
                 Plugin.LogSource.LogError("PinBottomBar failed (disabling): " + e);
                 Plugin.Enabled.Value = false;
+            }
+
+            try
+            {
+                ApplyVersionVisibility();
+            }
+            catch (Exception e)
+            {
+                Plugin.LogSource.LogError("Version text toggle failed (disabling): " + e);
+                Plugin.HideVersionText.Value = false;
             }
 
             if (Time.unscaledTime < _nextCheck)
@@ -69,6 +81,46 @@ namespace UltrawideMainMenuUI
                 {
                     Plugin.LogSource.LogError("Dump failed: " + e);
                 }
+            }
+        }
+
+        /// <summary>
+        /// The version text is "AlphaLabel" under UpperPart. It is hidden by disabling its Canvas rather than
+        /// deactivating the object, so it keeps its slot in the layout group and nothing else shifts.
+        /// </summary>
+        private void ApplyVersionVisibility()
+        {
+            if (_content == null)
+            {
+                return;
+            }
+
+            if (_versionCanvas == null)
+            {
+                var label = _content.Find("UpperPart/AlphaLabel");
+                if (label == null)
+                {
+                    return;
+                }
+                _versionCanvas = label.GetComponent<Canvas>();
+                if (_versionCanvas == null)
+                {
+                    return;
+                }
+            }
+
+            if (Plugin.HideVersionText.Value)
+            {
+                if (_versionCanvas.enabled)
+                {
+                    _versionCanvas.enabled = false;
+                    _versionHiddenByUs = true;
+                }
+            }
+            else if (_versionHiddenByUs)
+            {
+                _versionCanvas.enabled = true;
+                _versionHiddenByUs = false;
             }
         }
 
