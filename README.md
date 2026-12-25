@@ -21,6 +21,8 @@ Only the bottom bar is changed. Menu screens and other UI are untouched.
 
 Open the in-game config window (usually **F12**, requires a BepInEx configuration manager) or edit `BepInEx/config/com.vrdoktor.ultrawidemainmenuui.cfg`. Changes apply live.
 
+**Hide Version Text** (off by default) hides the game/SPT version text in the bottom left corner of the main menu.
+
 An advanced **Dump UI Hierarchy** debug option also exists. It is hidden unless "Show advanced settings" is ticked, is off by default, and writes nothing unless you enable it.
 
 ## Notes
